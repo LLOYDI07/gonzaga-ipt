@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Electric Bill Cal culator</title>
+</head>
+<body>
+    <form onsubmit="event.preventDefault();">
+        <label for="power_consumption">Power Consumption:</label>
+        <input id="power_consumption" type="number" required><br>
+
+        <label for="cost_per_kwh">Cost per kWh:</label>
+        <input id="cost_per_kwh" type="number" required><br>
+
+        <button id="btn_calculate">Calculate</button><br>
+
+        <div id="result"></div>
+
+           <table style= >
+                <tr>
+                    <th>Month</th>
+                    <th>Power Consumption</th>
+                    <th>Cost Per Kwh</th>
+                    <th>Result</th>
+                </tr>
+           </table>     
+    </form>
+
+    <script>
+        
+        let btn_calculate = document.getElementById("btn_calculate");
+        btn_calculate.addEventListener("click", function() {
+            let power_consumption = document.getElementById('power_consumption').value;
+            let cost_per_kwh = document.getElementById('cost_per_kwh').value;
+            let result = document.getElementById('result');
+            
+            let result_value = cost_per_kwh * power_consumption;
+            result.innerHTML = `Your electric bill is $${result_value.toFixed(2)}`;
+
+            let table = document.getElementBId('results_table');
+            let row = table.insertRow(-1);
+        });
+    </script>
+</body>
+</html>
